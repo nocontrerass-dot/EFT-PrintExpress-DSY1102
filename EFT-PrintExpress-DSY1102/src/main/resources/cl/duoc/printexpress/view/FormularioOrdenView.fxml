@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" prefWidth="520" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.printexpress.controller.FormularioOrdenController" styleClass="form-pane">
+    <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+    <Label text="Ficha de Orden de Impresión" styleClass="section-title"/>
+
+    <GridPane hgap="12" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="165" prefWidth="165"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="260"/>
+        </columnConstraints>
+        <Label text="Código (ORD-XXXX):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: ORD-0145" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo de Trabajo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipoOrden" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Descripción:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDescripcion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Ejemplares (1-5000):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCantidad" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Urgencia:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbUrgencia" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <Label text="Datos del Cliente Asociado" styleClass="sub-title"/>
+    <GridPane hgap="12" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="165" prefWidth="165"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="260"/>
+        </columnConstraints>
+        <Label text="RUT Cliente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <HBox spacing="6" GridPane.rowIndex="0" GridPane.columnIndex="1">
+            <TextField fx:id="txtRutCliente" promptText="18456789-2" HBox.hgrow="ALWAYS"/>
+            <Button text="Buscar" onAction="#handleBuscarCliente"/>
+        </HBox>
+        <Label text="Nombre Completo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombreCliente" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefonoCliente" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Tipo Cliente:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipoCliente" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <VBox fx:id="paneDocumento" spacing="6">
+        <Label text="Especificaciones Impresión de Documento" styleClass="sub-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Tamaño Papel:" minWidth="155"/><ComboBox fx:id="cmbTamanoPapel" prefWidth="200"/></HBox>
+        <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Tipo Impresión:" minWidth="155"/><ComboBox fx:id="cmbTipoImpresion" prefWidth="200"/></HBox>
+    </VBox>
+    <VBox fx:id="panePendon" spacing="6">
+        <Label text="Especificaciones Pendón Publicitario" styleClass="sub-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Ancho (50-300 cm):" minWidth="155"/><TextField fx:id="txtAnchoCm" prefWidth="200"/></HBox>
+        <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Material Lona:" minWidth="155"/><ComboBox fx:id="cmbMaterialLona" prefWidth="200"/></HBox>
+    </VBox>
+    <VBox fx:id="paneTarjeta" spacing="6">
+        <Label text="Especificaciones Tarjeta de Presentación" styleClass="sub-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT"><Label text="Acabado:" minWidth="155"/><ComboBox fx:id="cmbTipoAcabado" prefWidth="200"/></HBox>
+        <CheckBox fx:id="chkDobleCara" text="Impresión Doble Cara (+$50/unid.)"/>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <padding><Insets top="6" right="0" bottom="0" left="0"/></padding>
+        <Button text="Cancelar" onAction="#handleCancelar" styleClass="btn-secondary"/>
+        <Button text="Guardar Orden" onAction="#handleGuardar" styleClass="btn-primary"/>
+    </HBox>
+</VBox>

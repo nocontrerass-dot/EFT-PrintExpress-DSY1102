@@ -1,0 +1,17 @@
+.root-pane { -fx-font-family: "Segoe UI", sans-serif; -fx-background-color: #F4F6F9; }
+.header-box { -fx-background-color: #1B365D; }
+.app-title { -fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold; }
+.section-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1B365D; }
+.sub-title { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2C5282; }
+.btn-primary { -fx-background-color: #0D9488; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; }
+.btn-secondary { -fx-background-color: #475569; -fx-text-fill: white; -fx-cursor: hand; }
+.btn-info { -fx-background-color: #2563EB; -fx-text-fill: white; -fx-cursor: hand; }
+.btn-danger { -fx-background-color: #DC2626; -fx-text-fill: white; -fx-cursor: hand; }
+.footer-bar { -fx-background-color: #E2E8F0; }
+.kpi-label { -fx-font-size: 13px; -fx-text-fill: #1E293B; }
+.kpi-label-bold { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1B365D; }
+
+.row-recibido { -fx-background-color: #FEF9C3; }
+.row-diseno { -fx-background-color: #DBEAFE; }
+.row-produccion { -fx-background-color: #FFEDD5; }
+.row-entregado { -fx-background-color: #DCFCE7; }

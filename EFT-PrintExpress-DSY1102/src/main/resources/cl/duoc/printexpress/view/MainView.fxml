@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.printexpress.controller.MainController" styleClass="root-pane">
+    <top>
+        <VBox spacing="10" styleClass="header-box">
+            <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+            <Label text="PRINTEXPRESS — GESTIÓN DE ÓRDENES DE IMPRESIÓN" styleClass="app-title"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código (ORD-XXXX), RUT o nombre de cliente..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="200"/>
+                <Button text="+ Nueva Orden" onAction="#handleNuevaOrden" styleClass="btn-primary"/>
+                <Button text="Editar" onAction="#handleEditarOrden" styleClass="btn-secondary"/>
+                <Button text="Cotización" onAction="#handleVerCotizacion" styleClass="btn-info"/>
+                <Button text="Eliminar" onAction="#handleEliminarOrden" styleClass="btn-danger"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tblOrdenes">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                <TableColumn fx:id="colTipo" text="Tipo Trabajo" prefWidth="150"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="210"/>
+                <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="230"/>
+                <TableColumn fx:id="colUrgencia" text="Urgencia" prefWidth="90"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+                <TableColumn fx:id="colTotal" text="Precio Total" prefWidth="115"/>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <HBox spacing="25" alignment="CENTER_RIGHT" styleClass="footer-bar">
+            <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+            <Label fx:id="lblTotalOrdenes" text="Órdenes visibles: 0" styleClass="kpi-label"/>
+            <Label fx:id="lblSumaTotal" text="Monto Total: $0" styleClass="kpi-label-bold"/>
+        </HBox>
+    </bottom>
+</BorderPane>
